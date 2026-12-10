@@ -1,0 +1,109 @@
+/* Paleta de Deadlock */
+:root {
+  --fondo: #12100e;
+  --fondo-alt: #1b1815;
+  --tarjeta: #241f1b;
+  --dorado: #d9a441;
+  --ambar: #e08a2b;
+  --zafiro: #3b82c4;
+  --texto: #e9e2d6;
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: Georgia, serif;
+}
+
+/* Barra de navegación */
+.barra {
+  background-color: var(--fondo-alt);
+  border-bottom: 0.125rem solid var(--dorado);
+}
+
+.navbar-brand {
+  color: var(--dorado);
+  letter-spacing: 0.15rem;
+}
+
+.nav-link:hover {
+  color: var(--dorado);
+}
+
+/* Portada con degradé entre las dos facciones */
+.portada {
+  padding: 8rem 0;
+  background: linear-gradient(135deg, var(--fondo), #1d2a3a 60%, #3a2410);
+}
+
+.portada h1 {
+  color: var(--dorado);
+}
+
+/* Secciones */
+.seccion {
+  padding: 4rem 0;
+}
+
+.seccion-alt {
+  background-color: var(--fondo-alt);
+}
+
+.titulo {
+  color: var(--dorado);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Tarjetas de héroes */
+.tarjeta {
+  background-color: var(--tarjeta);
+  border: 0.0625rem solid var(--dorado);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  height: 100%;
+}
+
+.tarjeta:hover {
+  border-color: var(--zafiro);
+}
+
+.tarjeta img {
+  width: 100%;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Swiper */
+.swiper-slide img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.swiper {
+  --swiper-theme-color: var(--dorado);
+}
+
+/* Formulario */
+.formulario {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+/* Botón principal */
+.btn-dorado {
+  background-color: var(--dorado);
+  color: var(--fondo);
+  border: none;
+}
+
+.btn-dorado:hover {
+  background-color: var(--ambar);
+  color: var(--fondo);
+}
+
+.pie {
+  background-color: var(--fondo-alt);
+  padding: 1.5rem 0;
+  border-top: 0.125rem solid var(--dorado);
+}
