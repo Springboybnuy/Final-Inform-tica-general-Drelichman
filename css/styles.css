@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bs-amber-975);
+    background-image: url('https://www.transparenttextures.com/patterns/rusty-metal.png');
+    color: var(--bs-amber-500);
+    font-family: 'VT323', monospace;
+    line-height: 1.6;
+}
+
+/* Líneas de escaneo sobre toda la pantalla */
+.nv-scanlines {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* Cabecera */
+.nv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(var(--bs-amber-950), var(--bs-amber-975));
+    border-bottom: 3px solid var(--bs-amber-800);
+}
+
+.nv-logo {
+    color: var(--bs-amber-500);
+    font-size: 2.5rem;
+    text-decoration: none;
+    text-shadow: 0 0 0.5rem var(--bs-amber-500);
+}
+
+.nv-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nv-nav a {
+    color: var(--bs-amber-500);
+    font-size: 1.3rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.nv-nav a:hover,
+.nv-logo:hover {
+    color: var(--bs-white);
+}
+
+/* Contenido principal */
+.nv-main {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.nv-hero {
+    margin-bottom: 3rem;
+    padding: 4rem 2rem;
+    text-align: center;
+    background-color: var(--bs-amber-950);
+    border: 2px solid var(--bs-amber-800);
+}
+
+.nv-hero h1 {
+    margin-bottom: 1rem;
+    font-size: 3.5rem;
+    text-shadow: 0 0 0.5rem var(--bs-amber-500);
+}
+
+.nv-hero p {
+    margin-bottom: 2rem;
+    color: var(--bs-amber-600);
+    font-size: 1.5rem;
+}
+
+/* Botones (button y a comparten estilo) */
+.nv-btn,
+.nv-btn-small {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background-color: transparent;
+    color: var(--bs-amber-500);
+    border: 2px solid var(--bs-amber-500);
+    font-family: inherit;
+    font-size: 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.nv-btn-small {
+    font-size: 1.2rem;
+}
+
+.nv-btn:hover,
+.nv-btn-small:hover {
+    background-color: var(--bs-amber-500);
+    color: var(--bs-amber-975);
+    box-shadow: 0 0 1rem var(--bs-amber-500);
+}
+
+/* Tarjetas */
+.nv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2rem;
+}
+
+.nv-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--bs-amber-950);
+    border: 2px solid var(--bs-amber-800);
+}
+
+.nv-card:hover {
+    border-color: var(--bs-amber-500);
+}
+
+.nv-card h2 {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--bs-amber-800);
+    font-size: 1.8rem;
+}
+
+.nv-card p {
+    color: var(--bs-amber-600);
+    font-size: 1.2rem;
+}
+
+.nv-card-img {
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+    border: 2px solid var(--bs-amber-800);
+}
+
+/* Empuja el botón al final para alinear las tres tarjetas */
+.nv-card .nv-btn-small {
+    margin-top: auto;
+}
+
+/* Pie de página */
+.nv-footer {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: linear-gradient(var(--bs-amber-975), var(--bs-amber-950));
+    border-top: 3px solid var(--bs-amber-800);
+}
+
+/* Celulares (30rem = 480px) */
+@media (max-width: 30rem) {
+    .nv-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .nv-logo {
+        font-size: 2rem;
+    }
+
+    .nv-nav ul {
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .nv-main {
+        padding: 1rem;
+    }
+
+    .nv-hero {
+        padding: 2rem 1rem;
+    }
+
+    .nv-hero h1 {
+        font-size: 2.5rem;
+    }
+}
