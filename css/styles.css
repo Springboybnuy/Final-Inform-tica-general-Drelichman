@@ -164,7 +164,8 @@ h1 {
 .nv-split img {
     flex: 1 1 14rem;
     max-width: 100%;
-    max-height: 25rem;
+    aspect-ratio: 3 / 4;
+    align-self: flex-start;
     object-fit: cover;
     border: 2px solid var(--bs-amber-800);
 }
