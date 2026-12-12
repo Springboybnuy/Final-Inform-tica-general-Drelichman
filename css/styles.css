@@ -109,6 +109,8 @@ h1 {
 .nv-btn {
     display: inline-block;
     padding: 0.5rem 1.5rem;
+    background-color: var(--bs-amber-975);
+    color: var(--bs-amber-500);
     border: 2px solid var(--bs-amber-500);
     text-align: center;
     text-transform: uppercase;
@@ -180,7 +182,8 @@ h1 {
 }
 
 .nv-form input,
-.nv-form textarea {
+.nv-form textarea
+.nv-tragamonedas input {
     padding: 0.5rem;
     background-color: var(--bs-amber-975);
     color: var(--bs-amber-500);
@@ -214,6 +217,46 @@ h1 {
     border: 2px solid var(--bs-amber-800);
 }
 
+/* Juego: tragamonedas */
+.nv-tragamonedas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 40rem;
+    margin: 2rem auto 0;
+    text-align: center;
+}
+
+.nv-tragamonedas input {
+    width: 100%;
+    max-width: 12rem;
+    text-align: center;
+}
+
+.nv-rodillos {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.nv-rodillo {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    border: 2px solid var(--bs-amber-800);
+}
+
+.nv-btn:disabled,
+.nv-btn:disabled:hover {
+    background-color: var(--bs-amber-975);
+    border-color: var(--bs-amber-800);
+    color: var(--bs-amber-700);
+    cursor: default;
+}
+
+
 
 @media (max-width: 480px) {
     .nv-header {
@@ -236,5 +279,14 @@ h1 {
 
     h1 {
         font-size: 2.5rem;
+    }
+
+    /* juego final */
+    .nv-tragamonedas {
+        padding: 1rem;
+    }
+
+    .nv-rodillos {
+        gap: 0.5rem;
     }
 }
