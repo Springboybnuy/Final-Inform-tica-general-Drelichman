@@ -6,20 +6,18 @@
     <title>Fallout New Vegas - Inicio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="nv-scanlines"></div>
-
     <header class="nv-header">
         <a class="nv-logo" href="index.html">Fallout New Vegas</a>
-        <nav class="nv-nav">
-            <ul>
-                <li><a href="historia.html">Historia</a></li>
-                <li><a href="dlcs.html">DLCs</a></li>
-                <li><a href="companeros.html">Compañeros</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="creditos.html">Créditos</a></li>
+        <nav>
+            <ul class="nv-nav">
+                <li><a href="pages/historia.html">Historia</a></li>
+                <li><a href="pages/dlcs.html">DLCs</a></li>
+                <li><a href="pages/companeros.html">Compañeros</a></li>
+                <li><a href="pages/contacto.html">Contacto</a></li>
+                <li><a href="pages/creditos.html">Créditos</a></li>
             </ul>
         </nav>
     </header>
@@ -28,29 +26,29 @@
         <section class="nv-hero">
             <h1>Fallout New Vegas</h1>
             <p>Toda la información</p>
-            <button class="nv-btn" type="button">Registro</button>
+            <a class="nv-btn" href="pages/contacto.html">Contacto</a>
         </section>
 
         <section class="nv-grid">
             <article class="nv-card">
                 <h2>Historia</h2>
                 <p>Contenido</p>
-                <img class="nv-card-img" src="media/historia.jpg" alt="Descripción de la imagen de historia">
-                <a class="nv-btn-small" href="historia.html">Ver historia</a>
+                <img src="media/historia.jpg" alt="Descripción de la imagen de historia">
+                <a class="nv-btn" href="pages/historia.html">Ver historia</a>
             </article>
 
             <article class="nv-card">
                 <h2>DLCs</h2>
                 <p>Contenido</p>
-                <img class="nv-card-img" src="media/honest_hearts.png" alt="Descripción de la imagen de DLCs">
-                <a class="nv-btn-small" href="dlcs.html">Ver DLCs</a>
+                <img src="media/honest_hearts.png" alt="Descripción de la imagen de Honest Hearts">
+                <a class="nv-btn" href="pages/dlcs.html">Ver DLCs</a>
             </article>
 
             <article class="nv-card">
                 <h2>Compañeros</h2>
                 <p>Contenido</p>
-                <img class="nv-card-img" src="media/arcade.png" alt="Descripción de la imagen de compañeros">
-                <a class="nv-btn-small" href="companeros.html">Ver compañeros</a>
+                <img src="media/arcade.png" alt="Descripción de la imagen de Arcade">
+                <a class="nv-btn" href="pages/companeros.html">Ver compañeros</a>
             </article>
         </section>
     </main>
