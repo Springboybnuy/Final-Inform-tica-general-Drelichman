@@ -23,7 +23,6 @@ a:hover {
 /* Cabecera: el flex-wrap hace que se acomode sola en pantallas chicas */
 .nv-header {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
@@ -42,6 +41,7 @@ a:hover {
     gap: 1.5rem;
     list-style: none;
     text-transform: uppercase;
+    justify-content: flex-end;
 }
 
 .nv-main {
@@ -97,7 +97,7 @@ h1 {
 
 .nv-card img {
     width: 100%;
-    height: 12rem;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
 }
 
@@ -208,13 +208,13 @@ h1 {
 .nv-galeria img {
     display: block;
     width: 100%;
-    height: 15rem;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     border: 2px solid var(--bs-amber-800);
 }
 
 
-@media (max-width: 480rem) {
+@media (max-width: 480px) {
     .nv-header {
         flex-direction: column;
         padding: 1rem;
