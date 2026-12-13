@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
 
+    // Los 4 palos posibles: cada rodillo muestra uno de ellos
     const palos = [
         { nombre: 'Picas', imagen: '../media/pica.jpg' },
         { nombre: 'Corazones', imagen: '../media/corazon.jpg' },
@@ -8,11 +9,13 @@ document.addEventListener('DOMContentLoaded', function() {
     ];
 
     // Multiplicador de la apuesta según las veces que se repite el palo más frecuente
+    // (1 = todas distintas, 4 = las cuatro iguales)
     const premios = { 1: 0, 2: 1, 3: 1.5, 4: 2 };
 
     const monedasIniciales = 1000;
     const tiradasMaximas = 10;
 
+    // Elementos del HTML con los que interactúa el juego
     const rodillos = document.querySelectorAll('.nv-rodillo');
     const campoApuesta = document.querySelector('#apuesta');
     const textoMonedas = document.querySelector('.nv-monedas');
@@ -27,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
         tiradas: tiradasMaximas
     };
 
+    // Refleja en pantalla los valores actuales del estado
     function actualizarMarcador() {
         textoMonedas.textContent = juego.monedas;
         textoTiradas.textContent = juego.tiradas;
@@ -36,6 +40,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function sortearPalos() {
         const resultado = [];
         for (let i = 0; i < rodillos.length; i++) {
+            // Math.random() da un decimal entre 0 y 1; al multiplicarlo por la cantidad
+            // de palos y redondear hacia abajo obtenemos un índice válido (0 a 3)
             const indice = Math.floor(Math.random() * palos.length);
             resultado.push(palos[indice]);
         }
@@ -53,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Cuenta cuántas veces aparece el palo más repetido
     function repeticionesMaximas(resultado) {
         let maximo = 0;
+        // Para cada palo posible, cuenta cuántos rodillos lo muestran
         for (let i = 0; i < palos.length; i++) {
             let cantidad = 0;
             for (let j = 0; j < resultado.length; j++) {
@@ -60,6 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     cantidad++;
                 }
             }
+            // Se queda con la mayor cantidad encontrada
             if (cantidad > maximo) {
                 maximo = cantidad;
             }
@@ -69,6 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Devuelve el texto del error, o "" si la apuesta es válida
     function validarApuesta(apuesta) {
+        // NaN aparece cuando el campo está vacío
         if (Number.isNaN(apuesta)) {
             return 'Ingresá una apuesta.';
         }
@@ -85,14 +94,17 @@ document.addEventListener('DOMContentLoaded', function() {
     function terminarPartida() {
         botonJugar.disabled = true;
         campoApuesta.disabled = true;
+        // Se agrega al mensaje de la última tirada (+=) en lugar de reemplazarlo
         mensaje.textContent += ' ¡Te llevaste ' + juego.monedas + ' monedas!';
     }
 
     // Una tirada completa: validar, sortear, calcular premio y actualizar
     function tirar() {
+        // valueAsNumber devuelve el valor del input como número (NaN si está vacío)
         const apuesta = campoApuesta.valueAsNumber;
         const error = validarApuesta(apuesta);
 
+        // Si la apuesta no es válida se muestra el error y no se juega
         if (error !== '') {
             mensaje.textContent = error;
             return;
@@ -100,6 +112,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const resultado = sortearPalos();
         const repeticiones = repeticionesMaximas(resultado);
+
+        // premio = lo que se cobra; ganancia = lo que cambia en las monedas
+        // (ya descontada la apuesta, puede ser negativa)
         const premio = Math.round(apuesta * premios[repeticiones]);
         const ganancia = premio - apuesta;
 
@@ -116,6 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
             mensaje.textContent = 'Perdiste ' + apuesta + ' monedas.';
         }
 
+        // La partida termina al quedarse sin tiradas o sin monedas
         if (juego.tiradas === 0 || juego.monedas === 0) {
             terminarPartida();
         }
@@ -135,5 +151,6 @@ document.addEventListener('DOMContentLoaded', function() {
     botonJugar.addEventListener('click', tirar);
     botonReiniciar.addEventListener('click', reiniciar);
 
+    // Deja el marcador cargado apenas se abre la página
     reiniciar();
 });

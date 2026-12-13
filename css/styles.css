@@ -4,11 +4,23 @@
 }
 
 body {
+    --nv-fondo: color-mix(in oklch, var(--bs-amber-975), black 20%);
     min-height: 100vh;
-    background-color: var(--bs-amber-975);
+    background-color: var(--nv-fondo);
     color: var(--bs-amber-500);
     font-family: 'VT323', monospace;
     font-size: 1.3rem;
+}
+
+/* Líneas de escaneo sobre toda la pantalla */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 2px;
+    pointer-events: none;
+    z-index: 9999;
 }
 
 a {
@@ -65,7 +77,10 @@ a:hover {
     text-align: center;
 }
 
-h1 {
+h1,
+h2,
+h3{
+    text-shadow: 0 0 0.75rem var(--bs-amber-700);
     font-size: 3.5rem;
 }
 
@@ -114,11 +129,13 @@ h1 {
     border: 2px solid var(--bs-amber-500);
     text-align: center;
     text-transform: uppercase;
+    transition: all 0.2s; /* efecto relentizado*/
 }
 
 .nv-btn:hover {
     background-color: var(--bs-amber-500);
     color: var(--bs-amber-975);
+    box-shadow: 0 0 1rem var(--bs-amber-500);
 }
 
 .nv-footer {
