@@ -123,6 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
         juego.tiradas--;
         actualizarMarcador();
 
+        //condicional mensaje resultado
         if (ganancia > 0) {
             mensaje.textContent = '¡Ganaste ' + ganancia + ' monedas!';
         } else if (ganancia === 0) {
